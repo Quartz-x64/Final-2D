@@ -4,7 +4,7 @@
 After adding the KickLeft and KickRight objects, items were just getting pushed by the cat instead of kicked, and my points never went up. I added Debug.Log calls and found that Player.Kick() was turning on the kick objects, but KickAttack.OnTriggerEnter2D() never fired. In the Scene view I saw why: the kick Box Collider 2D was completely inside the Player's own collider, so the cat's body pushed the item away before it could ever touch the kick trigger. I moved and resized both kick colliders so they stick out past the Player's collider. After that, Kickable.Kick() launched the item and GameController.Kicked() updated the points like it was supposed to.
 
 ### Milestone 2
-TODO.
+When I set up the explosion VFX, it played once right when the game started and then never again, even when kicked items crashed into things. At first I thought Kickable.Explode() wasn't being called. Then I realized the _explosionVfxPrefab field on my items was pointing to the Explosion object in the Hierarchy, not the prefab asset. That object played as soon as the scene loaded, and its TimedDestroy script deleted it after a second, so every item was left with a missing reference and Instantiate() had nothing to spawn. To fix it, I deleted the Explosion from the scene and dragged the prefab from my Prefabs folder into the _explosionVfxPrefab field. Now each kicked item spawns its own explosion when it hits something.
 
 ## Playtesting Reports
 ### Milestone 1
